@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hayat — لأن حياتك مهمة (مُحَدَّث)</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet styles -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Import map (placeholder for future ES modules) -->
+  <script type="importmap">
+  {
+    "imports": {}
+  }
+  </script>
+</head>
+<body>
+  <div id="offlineWarning" class="offline-warning" style="display: none;">⚠️ أنت تعمل في وضع عدم الاتصال</div>
+  <button id="langToggle" class="lang-toggle" aria-label="Toggle language">EN</button>
+
+  <!-- نافذة الشروط والأحكام (يتم عرضها أولاً) -->
+  <div id="termsModal" class="modal" style="display: flex;">
+    <div class="box rtl">
+      <h2>الشروط والأحكام</h2>
+      <p>باستخدام تطبيق Hayat توافق على أن التطبيق يقدم معلومات إسعافات أولية عامة ولا يغني عن مراجعة الطبيب.</p>
+      <p>التطبيق ملكية فكرية للمصمم المهندس إبراهيم يوسف. يمنع النسخ أو إعادة الاستخدام بدون إذن خطي.</p>
+      <p>أي محاولة لتقليد أو إعادة توزيع التطبيق بدون إذن رسمي تُعتبر انتهاكًا لحقوق الملكية الفكرية.</p>
+      <div class="term-row">
+        <input id="acceptTerms" type="checkbox" />
+        <label for="acceptTerms">أوافق على الشروط والأحكام</label>
+      </div>
+      <div style="margin-top:12px;text-align:left">
+        <button id="enterBtn" disabled>دخول التطبيق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app" style="display: none;">
+    <!-- الصفحة الرئيسية -->
+    <section class="hero card rtl">
+      <div class="hero-text">
+        <div class="main-title fade"><span class="brand">Hayat</span> ....</div>
+        <div class="sub-title fade">because your life matters.</div>
+        <div class="arabic-title fade">حياة ....</div>
+        <div class="arabic-sub fade">لأن حياتك مهمة</div>
+      </div>
+    </section>
+
+    <!-- قسم تحديد الموقع -->
+    <section class="card rtl">
+      <h2>📍 تحديد موقعي</h2>
+      <p>اضغط على الزر أدناه لتحديد موقعك الحالي وعرض أقرب المستشفيات:</p>
+      <button id="getLocationBtn">تحديد موقعي</button>
+      <div id="locationStatus"></div>
+    </section>
+
+    <!-- قسم طلب المساعدة الطارئة -->
+    <section class="card rtl">
+      <h2>🆘 طلب المساعدة الطارئة</h2>
+      <p>في حالة الطوارئ، اضغط على زر SOS لإرسال تنبيه إلى جهات الاتصال المحددة:</p>
+      <button id="sosBtn">SOS</button>
+      <div id="sosStatus"></div>
+
+      <div style="margin-top: 20px;">
+        <h3>إعدادات التنبيه:</h3>
+        <div class="controls">
+          <select id="toneSelect">
+            <option value="tone1">نغمة إنذار 1</option>
+            <option value="tone2">نغمة إنذار 2</option>
+            <option value="tone3">نغمة إنذار 3</option>
+            <option value="custom">نغمة مخصصة</option>
+          </select>
+          <div id="customTone" style="display: none;">
+            <input type="file" accept="audio/*" id="toneFile" />
+          </div>
+          <button id="testTone">اختبار النغمة</button>
+          <button id="stopTone">إيقاف النغمة</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <h3>جهات اتصال الطوارئ:</h3>
+        <div class="contact-badges-container"></div>
+        <button id="addContactBtn">إضافة جهة اتصال</button>
+      </div>
+    </section>
+
+    <!-- قسم البحث عن المستشفيات -->
+    <section class="card rtl">
+      <h2>🏥 البحث عن مستشفى</h2>
+      <div class="controls">
+        <select id="provinceSelect">
+          <option value="">اختر المحافظة</option>
+        </select>
+        <input type="text" id="hospitalSearch" placeholder="ابحث باسم المستشفى..." class="search" />
+      </div>
+      <div id="map" class="map"></div>
+      <div id="contacts" class="contact-list"></div>
+      <div id="routeInfo" style="display: none; margin-top: 15px; padding: 10px; background: #f0f8ff; border-radius: 8px;">
+        <div id="distanceInfo"></div>
+        <div id="timeInfo"></div>
+        <button id="clearRoute" style="margin-top: 10px;">مسح المسار</button>
+      </div>
+    </section>
+
+    <!-- قسم الإسعافات الأولية -->
+    <section class="card rtl">
+      <h2>🩹 إرشادات الإسعافات الأولية</h2>
+      <div class="controls">
+        <select id="caseSelect">
+          <option value="">اختر حالة طارئة</option>
+        </select>
+      </div>
+      <div id="caseDetails" class="guide"></div>
+    </section>
+
+    <!-- حالة الاتصال -->
+    <section class="card rtl">
+      <h2>📶 حالة الاتصال</h2>
+      <div id="onlineStatus">جارٍ التحقق...</div>
+    </section>
+
+    <footer class="card footer rtl">
+      Designed by Engineer Ibrahim Youssef.<br />
+      صمم بواسطة المهندس إبراهيم يوسف
+    </footer>
+  </div>
+
+  <!-- نافذة إعدادات جهات الاتصال للطوارئ -->
+  <div id="contactsModal" class="modal" style="display: none;">
+    <div class="box rtl">
+      <h2>إعدادات جهات اتصال الطوارئ</h2>
+      <p>يرجى إضافة أرقام الهواتف التي تريد إرسال تنبيهات SOS إليها:</p>
+      <div id="emergencyContacts">
+        <div class="contact-input">
+          <input type="tel" placeholder="رقم الهاتف" class="emergency-phone" />
+          <input type="text" placeholder="اسم جهة الاتصال (اختياري)" class="contact-name" />
+          <button class="remove-contact">إزالة</button>
+        </div>
+      </div>
+      <button id="addContact" style="margin: 10px 0;">+ إضافة رقم آخر</button>
+      <div style="margin-top:12px;text-align:left">
+        <button id="saveContacts">حفظ الأرقام</button>
+        <button id="cancelContacts">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet libs -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+  <!-- App logic -->
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+:root {
+  --primary: #1565c0;
+  --secondary: #f5f7fa;
+  --danger: #d32f2f;
+  --warning: #ff9800;
+  --success: #2e7d32;
+}
+
+/* ...existing styles... */
+* { box-sizing: border-box; }
+body {
+  font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  margin: 0; padding: 0;
+  background: var(--secondary); color: #333; line-height: 1.6;
+}
+.app { max-width: 100%; overflow-x: hidden; }
+.card {
+  background: #fff; margin: 1rem; padding: 1.5rem; border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+.hero { background: linear-gradient(135deg, var(--primary), #0d47a1); color: #fff; text-align: center; padding: 3rem 1rem; margin: 0; border-radius: 0; }
+.main-title { font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.25); }
+.main-title .brand { font-size: 3.6rem; font-weight: 900; letter-spacing: 0.5px; }
+.sub-title { font-size: 1.2rem; margin-bottom: 1rem; opacity: 0.9; }
+.arabic-title { font-size: 2rem; margin-bottom: 0.5rem; font-weight: 700; }
+.arabic-sub { font-size: 1.2rem; margin-bottom: 1.5rem; opacity: 0.9; }
+.designer { font-size: 0.95rem; opacity: 0.85; margin-top: 1.6rem; }
+.rtl { direction: rtl; text-align: right; }
+/* ...existing styles... */
+button {
+  background: var(--primary); color: #fff; border: none; padding: 0.8rem 1.5rem;
+  margin: 0.5rem; border-radius: 8px; cursor: pointer; font-size: 1rem; transition: all 0.25s ease;
+}
+button:hover { background: #0d47a1; transform: translateY(-1px); }
+button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+#sosBtn {
+  background: var(--danger); font-size: 1.6rem; padding: 1.2rem; border-radius: 50%;
+  width: 110px; height: 110px; margin: 1.2rem auto; display: block; box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+.controls { margin: 1.2rem 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.controls select, .controls input, .controls button {
+  margin: 5px; padding: 0.7rem; border-radius: 6px; border: 1px solid #ddd; width: auto;
+}
+.search { width: 100%; padding: 0.8rem; margin: 0.8rem 0; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+.map { height: 60vh; min-height: 320px; width: 100%; margin: 1.2rem 0; border-radius: 10px; overflow: hidden; border: 1px solid #ddd; }
+.contact-list { margin: 1.2rem 0; }
+.contact-list div { padding: 0.8rem; border-bottom: 1px solid #eee; transition: background 0.3s; cursor: pointer; }
+.contact-list div:hover { background: #f5f5f5; }
+.contact-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.hospital-info { flex: 1; }
+.hospital-actions { display: flex; gap: 10px; }
+.call-btn, .navigate-btn { padding: 0.5rem 1rem; border-radius: 5px; font-size: 0.9rem; cursor: pointer; }
+.call-btn { background: var(--success); color: #fff; }
+.navigate-btn { background: var(--primary); color: #fff; }
+.distance-info { font-size: 0.9rem; color: #666; margin-top: 5px; }
+.guide { margin: 1.2rem 0; padding: 1.2rem; background: #f9f9f9; border-radius: 10px; border-right: 4px solid var(--primary); }
+.guide ul { padding-right: 1.2rem; }
+.guide li { margin-bottom: 0.6rem; line-height: 1.6; padding: 0.2rem 0; }
+.footer { text-align: center; font-size: 0.9rem; opacity: 0.8; margin-top: 2rem; }
+.modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.box {
+  background: #fff; padding: 2rem; border-radius: 12px; max-width: 92%; max-height: 90%; overflow-y: auto; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.term-row { margin: 1.2rem 0; display: flex; align-items: center; gap: 10px; }
+.fade { animation: fadeIn 1s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.offline-warning {
+  background: var(--warning); color: #fff; padding: 0.8rem; text-align: center; position: fixed; top: 0; width: 100%; z-index: 999; font-weight: 700;
+}
+.sos-active { animation: pulse 1s infinite; }
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(211,47,47,0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(211,47,47,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(211,47,47,0); }
+}
+.contact-input { display: flex; flex-direction: column; margin-bottom: 15px; gap: 10px; padding: 10px; border: 1px solid #eee; border-radius: 8px; }
+.contact-input input { padding: 0.8rem; border: 1px solid #ddd; border-radius: 6px; }
+.remove-contact { background: var(--danger); padding: 0.5rem 1rem; align-self: flex-start; color: #fff; }
+.contact-badges-container { display: flex; flex-wrap: wrap; margin: 10px 0; }
+.contact-badge {
+  display: flex; align-items: center; background: var(--primary); color: #fff; padding: 5px 12px; border-radius: 20px; margin: 5px; font-size: 0.9rem;
+}
+.contact-badge button {
+  background: transparent; border: none; color: #fff; margin-right: 5px; padding: 0; font-size: 0.8rem; cursor: pointer;
+}
+/* تخصيص مسار التوجيه على الخريطة */
+.leaflet-routing-container { display: none; }
+.route-highlight { animation: highlight 2s infinite; }
+@keyframes highlight { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+/* Inputs focus */
+input:focus, select:focus {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.2);
+}
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #0d47a1; }
+/* Responsive */
+@media (max-width: 768px) {
+  .main-title { font-size: 2rem; }
+  .arabic-title { font-size: 1.6rem; }
+  .sub-title, .arabic-sub { font-size: 1.05rem; }
+  .controls { flex-direction: column; }
+  .controls select, .controls input, .controls button { width: 100%; margin: 5px 0; }
+  #sosBtn { width: 100px; height: 100px; font-size: 1.4rem; }
+  .box { padding: 1.2rem; }
+  .contact-item { flex-direction: column; align-items: flex-start; }
+  .hospital-actions { margin-top: 10px; width: 100%; justify-content: space-between; }
+}
+
+.lang-toggle{
+  position: fixed; top: 10px; left: 10px; z-index: 1101;
+  background:#000; color:#fff; border-radius:20px; padding:8px 12px; font-weight:600;
+}
